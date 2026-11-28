@@ -1,0 +1,107 @@
+.deck-section {
+  background: #f5f8f4;
+  color: #043e50;
+  padding: clamp(3.5rem, 7vw, 6rem) 0;
+  scroll-margin-top: 6rem;
+}
+.deck-layout {
+  box-sizing: border-box;
+  width: min(100%, 76rem);
+  margin: 0 auto;
+  padding: 0 clamp(1.25rem, 4vw, 3.5rem);
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.65fr);
+  align-items: center;
+  gap: clamp(2rem, 5vw, 5rem);
+}
+.deck-copy h2 {
+  color: #043e50;
+  font: 650 clamp(2.05rem, 3.25vw, 3.5rem)/1.06 "Open Sans", Arial, sans-serif;
+  letter-spacing: -.045em;
+  margin: 0 0 1.15rem;
+}
+.deck-copy p {
+  margin: 0 0 1.65rem;
+  max-width: 32ch;
+  color: #334f54;
+  font: 400 1.04rem/1.55 "Open Sans", Arial, sans-serif;
+}
+.deck-download {
+  box-sizing: border-box;
+  display: inline-flex;
+  min-height: 46px;
+  max-width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: .6rem;
+  padding: .75rem 1rem;
+  border-radius: .4rem;
+  background: #043e50;
+  color: #fff;
+  font: 650 .94rem/1.35 "Open Sans", Arial, sans-serif;
+  text-decoration: none;
+}
+.deck-download svg, .deck-step svg { flex: none; }
+.deck-download:hover { background: #075564; color: #fff; }
+.deck-format { display: block; margin-top: .65rem; color: #50665f; font: 400 .82rem/1.4 "Open Sans", Arial, sans-serif; }
+.deck-viewer { min-width: 0; }
+.deck-slides {
+  aspect-ratio: 16 / 9;
+  background: #043e50;
+  border: 1px solid #c9d4ce;
+  overflow: hidden;
+  box-shadow: 0 .5rem 1.55rem rgba(4,62,80,.08);
+}
+.deck-slide { display: block; width: 100%; height: 100%; object-fit: contain; }
+.deck-controls { display: flex; align-items: center; justify-content: space-between; gap: 1rem; margin-top: .55rem; }
+.deck-slide[hidden], .deck-controls[hidden] { display: none; }
+.deck-count { color: #455e60; font: 600 .85rem/1.3 "Open Sans", Arial, sans-serif; font-variant-numeric: tabular-nums; }
+.deck-arrows { display: flex; gap: .4rem; }
+.deck-step {
+  display: inline-grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  border: 1px solid #6d8988;
+  padding: 0;
+  color: #043e50;
+  background: transparent;
+  cursor: pointer;
+}
+.deck-step:hover:not([aria-disabled="true"]) { background: #dcefe3; }
+.deck-step[aria-disabled="true"] { opacity: .48; cursor: default; }
+.deck-download:focus-visible, .deck-step:focus-visible { outline: 3px solid #00646f; outline-offset: 3px; }
+.deck-viewer:focus-visible { outline: 3px solid #00646f; outline-offset: 5px; }
+@media (max-width: 780px) {
+  .deck-layout { grid-template-columns: minmax(0,1fr); gap: 1.65rem; }
+  .deck-copy p { max-width: 54ch; }
+}
+@media print {
+  .deck-section { break-inside: avoid; }
+  .deck-controls { display: none; }
+}
+/* Página de leitura integral da apresentação. */
+.deck-reader { background: #f5f8f4; }
+.deck-back { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; color: #043e50; font-weight: 650; font-size: .95rem; text-decoration: none; }
+.deck-back:hover { text-decoration: underline; }
+.deck-back span { font-size: 1.16em; }
+.deck-reader-main { padding: clamp(1.4rem, 3.3vw, 3rem) clamp(1rem, 4vw, 3rem) clamp(2.2rem, 5vw, 4rem); }
+.deck-reader-content { max-width: 72rem; margin-inline: auto; }
+.deck-reader-heading { display: flex; align-items: center; justify-content: space-between; gap: 1rem 1.6rem; flex-wrap: wrap; margin-bottom: 1.35rem; }
+.deck-reader-heading h1 { color: #043e50; margin: 0; font-size: clamp(1.85rem, 3.3vw, 3rem); font-weight: 650; line-height: 1.08; letter-spacing: -.042em; }
+.deck-reader-heading p { margin: .35rem 0 0; color: #455e60; font-size: clamp(.98rem, 1.3vw, 1.1rem); }
+.deck-reader-content .deck-slides { width: 100%; }
+.deck-reader-content .deck-controls { margin-top: .65rem; }
+.deck-reader-open { margin-top: .55rem; color: #375b62; font-size: .88rem; }
+.deck-reader-open a { min-height: 44px; display: inline-flex; align-items: center; }
+.deck-reader .site-footer { background: #fff; border-top: 1px solid #cad8d1; }
+.deck-reader-footer { display: flex; align-items: center; justify-content: space-between; gap: 1rem 2.2rem; flex-wrap: wrap; padding-block: 1.3rem; }
+.deck-reader-footer img { width: 9.2rem; height: auto; }
+.deck-reader-footer nav { display: flex; align-items: center; gap: .3rem 1.5rem; flex-wrap: wrap; color: #375b62; }
+.deck-reader-footer nav a { display: inline-flex; align-items: center; min-height: 44px; font-size: .88rem; }
+@media (max-width: 630px) {
+  .deck-reader-main { padding-inline: 1rem; }
+  .deck-reader-heading { align-items: flex-start; gap: .9rem; }
+  .deck-reader-footer nav { gap: .1rem 1rem; }
+}

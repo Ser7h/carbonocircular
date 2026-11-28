@@ -3,242 +3,85 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Carbono Circular · Do resíduo ao solo fértil</title>
-<meta name="description" content="Serviço da ArkheAnanda. Destinamos resíduos e produzimos insumos que devolvem carbono e minerais ao solo.">
-<style>
-  :root {
-    --preto: #141414;
-    --branco: #ffffff;
-    --off: #f7f6f4;
-    --cinza: #5a5a57;
-    --cinza-claro: #6f6e6a;
-    --linha: #e6e4df;
-    --verde: #1a6b3c;
-    --verde-escuro: #014A0A;
-    --serif: Georgia, 'Times New Roman', serif;
-    --sans: -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
-  }
-  * { margin: 0; padding: 0; box-sizing: border-box; }
-  html { scroll-behavior: smooth; }
-  body {
-    font-family: var(--sans);
-    color: var(--preto);
-    background: var(--branco);
-    line-height: 1.7;
-    font-size: 16px;
-    -webkit-font-smoothing: antialiased;
-  }
-  a { color: inherit; }
-  .container { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
-  section { padding: 96px 0; }
-  section.alt { background: var(--off); }
-
-  header { border-bottom: 1px solid var(--linha); position: sticky; top: 0; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); z-index: 10; }
-  .nav { display: flex; align-items: center; justify-content: space-between; padding: 18px 28px; }
-  .logo { font-family: var(--serif); font-size: 1.15rem; letter-spacing: 0.01em; font-weight: bold; color: var(--verde-escuro); }
-  .nav-links { display: flex; gap: 30px; font-size: 0.88rem; }
-  .nav-links a { text-decoration: none; color: var(--cinza); letter-spacing: 0.01em; }
-  .nav-links a:hover { color: var(--verde); }
-
-  .eyebrow { font-size: 0.72rem; letter-spacing: 0.22em; text-transform: uppercase; color: var(--verde); margin-bottom: 28px; }
-  h1 { font-family: var(--serif); font-size: clamp(2.6rem, 6vw, 4.2rem); font-weight: normal; line-height: 1.08; letter-spacing: -0.01em; margin-bottom: 28px; }
-  h2 { font-family: var(--serif); font-size: clamp(1.8rem, 3.5vw, 2.6rem); font-weight: normal; line-height: 1.18; letter-spacing: -0.01em; margin-bottom: 22px; }
-  h3 { font-family: var(--serif); font-size: 1.25rem; font-weight: bold; margin-bottom: 12px; }
-  .lead { font-size: 1.18rem; color: var(--cinza); max-width: 660px; margin-bottom: 36px; }
-  p { color: var(--cinza); margin-bottom: 16px; }
-  .btn {
-    display: inline-block; border: 1px solid var(--verde); padding: 14px 32px;
-    text-decoration: none; font-size: 0.9rem; letter-spacing: 0.02em; font-weight: 500; color: var(--verde-escuro);
-    transition: background 0.2s, color 0.2s;
-  }
-  .btn:hover { background: var(--verde); color: var(--branco); }
-
-  .hero { padding: 112px 0 96px; }
-  .hero-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 56px; align-items: center; }
-  .hero-aside { border-left: 2px solid var(--preto); padding-left: 28px; }
-  .hero-aside .linha { padding: 14px 0; border-bottom: 1px solid var(--linha); font-size: 0.92rem; color: var(--cinza); }
-  .hero-aside .linha:last-child { border-bottom: none; }
-  .hero-aside .linha b { color: var(--preto); font-weight: 600; display: block; font-size: 0.95rem; }
-
-  .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  .card { padding: 32px; background: var(--branco); border: 1px solid var(--linha); }
-  .card .num { font-size: 0.72rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--verde); margin-bottom: 16px; }
-
-  .grupo { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 36px; }
-  .unidade { border-left: 2px solid var(--preto); padding-left: 18px; }
-  .unidade b { display: block; font-family: var(--serif); margin-bottom: 8px; font-size: 1.05rem; }
-  .unidade span { font-size: 0.86rem; color: var(--cinza); }
-
-  .contato-bloco { margin-top: 32px; font-size: 1rem; color: var(--cinza); }
-  .fig { margin: 44px 0; }
-  .fig img { width: 100%; height: auto; display: block; }
-  .btn.ghost { border-color: transparent; padding: 14px 8px; color: var(--verde); }
-  .btn.ghost:hover { background: transparent; color: var(--verde-escuro); text-decoration: underline; }
-  .cta { background: var(--verde-escuro); padding: 84px 0; text-align: center; }
-  .cta h2 { color: var(--branco); margin-bottom: 16px; }
-  .cta p { color: rgba(255,255,255,0.85); max-width: 560px; margin: 0 auto 34px; }
-  .cta .btn { border-color: var(--branco); color: var(--branco); }
-  .cta .btn:hover { background: var(--branco); color: var(--verde-escuro); }
-
-  footer { padding: 56px 0; border-top: 1px solid var(--linha); font-size: 0.85rem; color: var(--cinza); }
-  footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 18px; }
-
-  @media (max-width: 900px) {
-    .hero-grid { grid-template-columns: 1fr; }
-    .hero-aside { border-left: none; border-top: 2px solid var(--preto); padding-left: 0; padding-top: 24px; }
-    .grid, .grupo { grid-template-columns: 1fr; }
-    .nav-links { display: none; }
-    section { padding: 64px 0; }
-  }
-</style>
+<title>Carbono Circular | Recebimento e valorização de resíduos</title>
+<meta name="description" content="Recebimento de lotes industriais e agrícolas, destinação de resíduos e pesquisa de novos usos. Consulte a equipe do Carbono Circular sobre seu material.">
+<link rel="icon" href="images/simbolo-carbono-circular.svg" type="image/svg+xml">
+<link rel="stylesheet" href="site.css">
 </head>
 <body>
-
-<header>
+<a class="skip-link" href="#principal">Ir para o conteúdo</a>
+<header class="site-header">
   <div class="container nav">
-    <div class="logo">Carbono Circular</div>
-    <nav class="nav-links">
-      <a href="#oque">O que fazemos</a>
-      <a href="#produtos">Produtos</a>
-      <a href="#paraque">Para quem</a>
-      <a href="#quemsomos">Quem somos</a>
+    <a class="brand-link" href="#principal" aria-label="Carbono Circular, início"><img src="images/carbono-circular.svg" alt="Carbono Circular" width="200" height="32"></a>
+    <nav class="nav-links" aria-label="Navegação principal">
+      <a href="#oque">Serviço</a>
+      <a href="#produtos" class="nav-secondary">Pesquisa</a>
       <a href="#contato">Contato</a>
     </nav>
   </div>
 </header>
-
-<section class="hero">
-  <div class="container">
-    <div class="hero-grid">
-      <div>
-        <div class="eyebrow">Serviço da ArkheAnanda · Anápolis, Goiás</div>
-        <h1>Do resíduo ao solo fértil.</h1>
-        <p class="lead">Recebemos resíduos e devolvemos ao solo o que ele perde — carbono e minerais. Para você, mais produtividade na lavoura e destino responsável para o descarte.</p>
-        <a class="btn" href="https://wa.me/556296950868?text=Ol%C3%A1%2C%20cheguei%20pelo%20site%20da%20Carbono%20Circular.">Falar com a equipe</a>
-        <a class="btn ghost" href="#oque">Conhecer o serviço</a>
-      </div>
-      <div class="hero-aside">
-        <div class="linha"><b>Destinação</b>responsabilidade ambiental</div>
-        <div class="linha"><b>Solo</b>carbono e minerais de volta</div>
-        <div class="linha"><b>Lavoura</b>produção mais sustentável</div>
-      </div>
+<main id="principal">
+<section class="hero" aria-labelledby="hero-heading">
+  <div class="hero-copy">
+    <p class="endorso">Um serviço da <a href="https://arkheananda.com.br/">ArkheAnanda</a></p>
+    <h1 id="hero-heading">Recebimento e valorização de resíduos</h1>
+    <p class="hero-intro">Atendemos indústrias, agroindústrias e produtores rurais. Para os materiais com potencial de aproveitamento, desenvolvemos tecnologias de conversão em novos insumos.</p>
+    <div class="hero-actions">
+      <a class="btn hero-primary" href="https://wa.me/556296950868">Consultar pelo WhatsApp</a>
     </div>
-    <figure class="fig"><img src="images/hero.jpg" alt="Muda brotando de solo fértil escuro" loading="lazy"></figure>
   </div>
+  <figure class="hero-image">
+    <img src="images/bagaco-usina-brasil-1536.webp" srcset="images/bagaco-usina-brasil-820.webp 820w, images/bagaco-usina-brasil-1536.webp 1536w" sizes="(max-width: 690px) 100vw, 53vw" width="1536" height="1048" alt="Uma calha descarrega bagaço de cana sobre uma pilha. À direita, vê-se a caçamba de uma pá carregadeira." fetchpriority="high">
+    <figcaption>Movimentação de bagaço de cana em uma usina brasileira.</figcaption>
+  </figure>
 </section>
 
-<section id="oque" class="alt">
-  <div class="container">
-    <div class="eyebrow">01 / O que fazemos</div>
-    <h2>Resíduo com destino, solo com valor.</h2>
-    <figure class="fig"><img src="images/oque-composto.jpg" alt="Composto orgânico escuro e rico" loading="lazy"></figure>
-    <div class="grid">
-      <div class="card">
-        <div class="num">Destinação de resíduos</div>
-        <h3>Fim do descarte sem valor</h3>
-        <p>Recebemos resíduos orgânicos e os transformamos em insumo, com responsabilidade e rastreabilidade.</p>
-      </div>
-      <div class="card">
-        <div class="num">Insumos para o solo</div>
-        <h3>Devolver o que o solo perde</h3>
-        <p>Produzimos compostos e condicionadores que repõem matéria orgânica, carbono e minerais.</p>
-      </div>
-      <div class="card">
-        <div class="num">Apoio à lavoura</div>
-        <h3>Ciência aplicada no campo</h3>
-        <p>Diagnóstico e suporte técnico de solo e nutrição, do plantio ao resultado.</p>
+<section id="oque" class="service-brief" aria-labelledby="service-heading">
+  <div class="container service-layout">
+    <h2 id="service-heading">Como funciona a destinação</h2>
+    <div class="service-body">
+      <dl class="service-terms">
+        <dt>Proposta por lote</dt>
+        <dd>Avaliamos o material e apresentamos o destino previsto, o preço e as condições de retirada ou entrega. A proposta define quem cuida do carregamento e do frete.</dd>
+        <dt>Comprovantes</dt>
+        <dd>Após a operação, sua empresa recebe os registros de transporte, recebimento e destinação aplicáveis à carga.</dd>
+      </dl>
+      <div class="document-links" id="apresentacao">
+        <a class="document-read" href="apresentacao.html">Ler a apresentação institucional</a>
+        <a class="document-download" href="documentos/Carbono-Circular-Apresentacao-Institucional.pdf" download="Carbono-Circular-Apresentacao-Institucional.pdf">Baixar PDF <svg width="16" height="16" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.7" fill="none" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></svg></a>
       </div>
     </div>
   </div>
 </section>
 
-<section id="produtos">
+<section id="produtos" aria-labelledby="research-heading">
   <div class="container">
-    <div class="eyebrow">02 / Produtos</div>
-    <h2>O que sai do ciclo.</h2>
-    <figure class="fig"><img src="images/produtos-solo.jpg" alt="Solo escuro fértil com matéria orgânica" loading="lazy"></figure>
-    <div class="grid">
-      <div class="card">
-        <div class="num">Composto orgânico</div>
-        <h3>Estrutura e fertilidade</h3>
-        <p>Melhora a estrutura do solo, a retenção de água e a disponibilidade de nutrientes.</p>
-      </div>
-      <div class="card">
-        <div class="num">Condicionadores de solo</div>
-        <h3>Mineral e matéria orgânica</h3>
-        <p>Repõem os minerais e a matéria orgânica que o cultivo retira do território.</p>
-      </div>
-      <div class="card">
-        <div class="num">Nutrição vegetal</div>
-        <h3>Fertilizantes de ciclo fechado</h3>
-        <p>Nutrição para as culturas, produzida a partir de materiais que voltam ao sistema.</p>
-      </div>
+    <div class="research-art"><figure><img loading="lazy" src="images/gravura-casca-citrica.webp" width="1000" height="400" alt="Gravura de uma casca cítrica desenrolada, com folhas."></figure></div>
+    <div class="research-copy">
+      <h2 id="research-heading">Pesquisa de novos usos</h2>
+      <p>A casca que sobra na indústria de sucos pode compor um condicionador de solo? Para responder, estudamos sua composição e testamos o processo em pequena escala. A qualidade do material obtido, o rendimento e o custo orientam a decisão de ampliar a produção.</p>
     </div>
   </div>
 </section>
 
-<section id="paraque" class="alt">
-  <div class="container">
-    <div class="eyebrow">03 / Para quem</div>
-    <h2>Para quem produz e para quem gera.</h2>
-    <figure class="fig"><img src="images/paraquem-lavoura.jpg" alt="Fileiras de cultivo em campo" loading="lazy"></figure>
-    <div class="grid">
-      <div class="card">
-        <div class="num">Produtores rurais</div>
-        <h3>Lavouras mais férteis</h3>
-        <p>Culturas anuais, fruticultura e agrofloresta que buscam solo mais fértil e produção sustentável.</p>
-      </div>
-      <div class="card">
-        <div class="num">Indústrias</div>
-        <h3>Resíduo como recurso</h3>
-        <p>Indústrias e agroindústrias que querem dar um destino ambientalmente responsável aos resíduos.</p>
-      </div>
-      <div class="card">
-        <div class="num">Gestores de território</div>
-        <h3>Recuperação e planejamento</h3>
-        <p>Projetos de recuperação de áreas e melhoria da saúde do solo em escala territorial.</p>
-      </div>
+<section id="contato" class="cc-contact" aria-labelledby="contact-title">
+  <div class="container contact-layout">
+    <div><h2 id="contact-title">Qual resíduo sua empresa gera?</h2>
+      <p>Informe o tipo de resíduo, o volume aproximado e o município de origem. Se o material é gerado regularmente, inclua a frequência.</p>
+    </div>
+    <div class="contact-details"><span>WhatsApp comercial</span>
+      <a class="contact-phone" href="https://wa.me/556296950868" aria-label="Conversar pelo WhatsApp no número +55 (62) 99695-0868">+55 (62) 99695-0868</a>
+      <a class="contact-mail" href="mailto:contato@arkheananda.com.br">contato@arkheananda.com.br</a>
     </div>
   </div>
 </section>
-
-<section class="cta">
-  <div class="container">
-    <h2>Pronto para devolver valor ao seu solo?</h2>
-    <p>Fale com a equipe e encontre o melhor caminho — para o seu resíduo ou para a sua lavoura.</p>
-    <a class="btn" href="https://wa.me/556296950868?text=Ol%C3%A1%2C%20cheguei%20pelo%20site%20da%20Carbono%20Circular.">Falar pelo WhatsApp</a>
-  </div>
-</section>
-
-<section id="quemsomos">
-  <div class="container">
-    <div class="eyebrow">04 / Quem somos</div>
-    <h2>Ciência, produção e rede.</h2>
-    <p class="lead">A Carbono Circular reúne o conhecimento e a estrutura de um grupo dedicado ao solo e à circularidade.</p>
-    <div class="grupo">
-      <div class="unidade"><b>AnandaVida</b><span>Ciência do solo e atuação no campo.</span></div>
-      <div class="unidade"><b>ArkheAnanda</b><span>Bioeconomia circular e agricultura regenerativa.</span></div>
-      <div class="unidade"><b>Vitrus Ambiental</b><span>Instituto dedicado ao meio ambiente.</span></div>
-      <div class="unidade"><b>Carbono Circular</b><span>O serviço que conecta resíduo, solo e carbono.</span></div>
-    </div>
-  </div>
-</section>
-
-<section id="contato" class="alt">
-  <div class="container">
-    <div class="eyebrow">05 / Contato</div>
-    <h2>Vamos conversar sobre o seu resíduo e o seu solo.</h2>
-    <a class="btn" href="https://wa.me/556296950868?text=Ol%C3%A1%2C%20cheguei%20pelo%20site%20da%20Carbono%20Circular.">Falar pelo WhatsApp</a>
-    <div class="contato-bloco">Atendimento: Marcel Beze · ArkheAnanda · Anápolis, Goiás</div>
-  </div>
-</section>
-
-<footer>
-  <div class="container">
-    <div>Carbono Circular · serviço da ArkheAnanda</div>
-    <div>AnandaVida · ArkheAnanda · Vitrus Ambiental</div>
+</main>
+<footer class="site-footer">
+  <div class="container footer-layout">
+    <a href="https://arkheananda.com.br/" aria-label="Conheça a ArkheAnanda"><img src="images/arkheananda.svg" alt="ArkheAnanda" width="158" height="24"></a>
+    <p>Anápolis, GO</p>
+    <nav class="footer-nav" aria-label="Links de rodapé"><a href="sobre-o-conteudo.html">Sobre o conteúdo</a><a href="#principal">Voltar ao início</a></nav>
   </div>
 </footer>
-
 </body>
 </html>
